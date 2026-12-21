@@ -205,9 +205,9 @@ st.markdown(
 | Annahme | Was sie bedeutet | Wer setzt an |
 |---|---|---|
 | **Alle Anlagenwerte angenommen** | Last, Bedienerzahl und Streuung sind Reglerwerte; nichts stammt von einer Anlage. Die Minutenangabe rechnet nur um. | – |
-| **Fahrpläne sind pünktlich** | Keine Verspätung; ein Pulk trifft auf die Sekunde zugleich ein. | Verspätung ist ein eigenes Stück der Netz-Reihe (noch nicht veröffentlicht). |
-| **Die Quelle hängt nicht vom Knoten ab** | Wer wartet, bremst die nächsten Fahrzeuge nicht; die Ankunftsrate bleibt fest (offenes Modell). | Flotte statt Strom: eigenes Stück der Netz-Reihe (noch nicht veröffentlicht). |
-| **Eine Quelle je Knoten** | Es gibt entweder Zufall, einen Einzelfahrplan oder einen Pulk-Fahrplan, nie eine Mischung. | Zwei Quellen an einem Knoten: eigenes Stück der Netz-Reihe (noch nicht veröffentlicht). |
+| **Fahrpläne sind pünktlich** | Keine Verspätung; ein Pulk trifft auf die Sekunde zugleich ein. | Verspätung ist ein eigenes Stück der Netz-Reihe. |
+| **Die Quelle hängt nicht vom Knoten ab** | Wer wartet, bremst die nächsten Fahrzeuge nicht; die Ankunftsrate bleibt fest (offenes Modell). | Flotte statt Strom: eigenes Stück der Netz-Reihe. |
+| **Eine Quelle je Knoten** | Es gibt entweder Zufall, einen Einzelfahrplan oder einen Pulk-Fahrplan, nie eine Mischung. | Zwei Quellen an einem Knoten: eigenes Stück der Netz-Reihe. |
 | **Pulks sind gleichzeitig** | Gestaffelte Pulks (Abstand im Pulk) sind bewusst nicht umgesetzt. | – |
 | **Gleichbleibende Last** | Kein Tagesgang, keine Stoßzeit; gemessen wird nach dem Einschwingen. | `time-varying-arrivals-demo`, `gate-demo` |
 | **Einfacher Knoten** | Gleiche Bediener, FIFO, unbegrenzter Warteraum, keine Blockierung, Bedienzeit nach Erlang-k. | Terminal- und Drehkreuz-Demos der Logistik-Simulation |

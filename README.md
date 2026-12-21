@@ -1,9 +1,9 @@
 # Quellen am Knoten – Streamlit-Demo
 
-**[→ Demo live ausprobieren](https://sebastianhanisch-quellen-am-knoten-demo.streamlit.app/)** *(geplante Adresse, **noch nicht deployt**: der Link zeigt bis zum Deploy ins Leere)*
+**[→ Demo live ausprobieren](https://sebastianhanisch-quellen-am-knoten-demo.streamlit.app/)**
 
 Stück 1 der Reihe „Quelle aus Touren“ für die Website „Sebastian Hanisch – Operations Research und Machine Learning“. Wurzel der Reihe: Ein Knoten mit Warteschlange, dessen **Quelle ausgetauscht** wird.
-Die Nachfolger (Verspätung, Flotte statt Strom, zwei Quellen an einem Knoten) heben je eine Annahme dieses Stücks auf und sind noch nicht veröffentlicht.
+Die Nachfolger (Verspätung, Flotte statt Strom, zwei Quellen an einem Knoten) heben je eine Annahme dieses Stücks auf.
 
 ## Warum dieses Problem
 
