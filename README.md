@@ -14,7 +14,7 @@ Und ab welcher Pulkgröße **m\*** wartet der Fahrplan länger als der Zufall? *
 **Abgrenzung (nicht wiederholen, verlinken):**
 * [`mg1-kingman-demo`](https://sebastianhanisch-mg1-kingman-demo.streamlit.app/) fragt, wie die Wartezeit von **Streuungszahlen** (ca², cs²) abhängt (Kingman, Allen-Cunneen). Hier gibt es keine Streuungszahl der Ankünfte (ca²) als Regler, sondern **Quellen mit Namen**; die Streuung der Bedienung steuert der Regler k (cs² = 1 / k). Allen-Cunneen erscheint nur als Näherung, deren Abstand zur Messung gezeigt wird.
 * [`gate-demo`](https://sebastianhanisch-gate-demo.streamlit.app/) vergleicht Terminsystem und freie Anfahrt über **Stoßzeiten** und zeigt die Entscheidung. Hier ist die **Last stationär** und die Quelle abstrakt.
-* Pulk-Ankünfte sind als Modell mit zufälligen Pulks (Batch-Ankünfte, M^X/G/c) bekannt (an keiner Quelle eingesehen); hier kommen die Pulks **pünktlich im Takt** (D^X/E_k/c). Gezeigt wird die Kurve über Pulkgröße und Last in diesem Modell; das Stück erzählt sie als „Zeigen mit Gegenprobe“, nicht als Entdeckung.
+* Ein Modell mit zufälligen Pulks (Gruppenankünfte nach einem Poisson-Prozess, ein Bediener) steht bei Adan und Resing, *Queueing Systems*, Abschnitt 10.4; hier kommen die Pulks **pünktlich im Takt** (D^X/E_k/c). Gezeigt wird die Kurve über Pulkgröße und Last in diesem Modell; das Stück erzählt sie als „Zeigen mit Gegenprobe“, nicht als Entdeckung.
 
 ## Modell
 
@@ -72,14 +72,14 @@ Die App hat einen spielbaren Blick von oben auf den Knoten: links die Quelle, in
 * **Ein Knoten, eine Umsetzung:** Die Zahlen gelten für diesen Knoten (c ≤ 4, Erlang-k-Bedienung, FIFO) und dieses Gitter; die kritische Pulkgröße ist keine Naturkonstante. Bei der Streuung der Bedienung und der Bedienerzahl ist nur ρ = 0,8 gemessen.
 * **Live-Lauf mit 5 Seeds:** m\* im Live-Lauf kann um ein Gitterfeld von der Tabelle (40 Seeds) abweichen; bei hoher Last (ρ = 0,9) findet der Live-Lauf mit anderen Seeds in etwa einem Drittel der Fälle gar kein m\* im Gitter (13 von 40 Läufen mit je 5 anderen Seeds, aus der unabhängigen Aussagenprüfung, **nicht im Test**). Beim Standard-Seed lieferte der Live-Lauf in der Prüfung die Tabellenwerte (m\* = 8 bei der Voreinstellung, 4 bei ρ = 0,5, 16 bei ρ = 0,9).
 * **Fahrpläne sind pünktlich, die Quelle ist unabhängig vom Knoten, es gibt eine Quelle:** die Nachfolger-Stücke heben je eine dieser Annahmen auf.
-* **Allen-Cunneen mit ca²:** Die Form der Näherung mit der Varianzzahl der Ankünfte wurde an keiner Quelle eingesehen (offen); die geprüfte Seite „M/G/k queue“ nennt nur die Form mit der Varianzzahl der Bedienzeit bei Poisson-Quelle.
+* **Allen-Cunneen mit ca²:** Die Form ist Gleichung (2.14) bei Whitt, *Approximations for the GI/G/m queue* (Production and Operations Management 2(2), 1993); er gibt an, dass Allen sie Allen-Cunneen-Näherung nennt. Sein Modell setzt unabhängige, gleich verteilte Zwischenankunftszeiten voraus; der Pulk-Fahrplan erfüllt das nicht. Whitt stellt an exakten Werten fest, dass sie die Wartezeit bei ca² < cs² eher überschätzt.
 * **Aussagen gelten für das gemessene Gitter:** „m\* wächst mit ρ“ ist an fünf Lasten gemessen (ρ = 0,5 bis 0,9), nicht an jeder.
 * **Deutungen:** Warum der Pulk wartet (m Fahrzeuge zugleich treffen auf c Bediener), ist hier eine Erklärung, keine Messung.
-* **Literaturtests:** Die Formeln stammen von den Seiten „Pollaczek–Khinchine formula“, „M/D/1 queue“ und „M/M/c queue“ der englischsprachigen Wikipedia (eingesehen 2026-12-20; das dortige M/D/1-Zahlenbeispiel ist getestet); ein Lehrbuch wurde nicht eingesehen.
+* **Literaturtests:** Erlang C und Pollaczek-Chintschin stehen bei Adan und Resing, *Queueing Systems* (Fassung vom 26.03.2015), Gleichungen (5.1), (5.3), (7.14) und (7.15), und auf den Seiten „Pollaczek–Khinchine formula“, „M/D/1 queue“ und „M/M/c queue“ der englischsprachigen Wikipedia (gelesen 2026-12-20; das dortige M/D/1-Zahlenbeispiel ist getestet). Die Allen-Cunneen-Form ist gegen Whitt (2.14) getestet, darunter ein Zahlenwert seines Aufsatzes.
 
 ## Verifikation
 
-Insgesamt 195 Tests (`pytest --collect-only -q tests`).
+Insgesamt 196 Tests (`pytest --collect-only -q tests`).
 
 * **Kern:** Handrechnung auf Mini-Instanzen (Einzelfahrplan alle 2: Mittel 0; Pulk 2 alle 4 bei c = 1: 0 und 1, Mittel 0,5, wie M/D/1 bei ρ = 0,5; Pulk 3 alle 6: 0, 1, 2, Mittel 1,0) in `tests/test_algorithm.py`; Randfälle in `tests/test_edge_cases.py`.
 * **Orakel:** `tests/test_oracle_quellen_am_knoten.py` (Zweitsimulation bitgleich; Erlang C gegen die exakte Markow-Kette; Simulation gegen Markow-Kette, Pollaczek-Chintschin und M/D/1 innerhalb 3 Standardfehler).

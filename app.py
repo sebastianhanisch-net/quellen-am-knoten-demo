@@ -242,8 +242,8 @@ Pollaczek-Chintschin für $c = 1$: $W_q = \dfrac{\rho\,(1 + c_s^2)}{2\,(1-\rho)}
 
 **Näherung (Allen-Cunneen, Zwei-Momente).** $W_q \approx W_q(M/M/c)\cdot\dfrac{c_a^2 + c_s^2}{2}$. Für Fahrpläne wird sie hier nur mechanisch angewandt, um ihren Abstand zur Messung zu zeigen.
 
-**Literatur** (Formeln anhand der Seiten geprüft, Stand 2026-12-20): Pollaczek-Chintschin-Formel, M/D/1-Warteschlange und M/M/c-Warteschlange in der englischsprachigen Wikipedia (Seiten „Pollaczek–Khinchine formula“, „M/D/1 queue“, „M/M/c queue“).
-Die Form der Allen-Cunneen-Näherung mit $c_a^2$ wurde an keiner Quelle eingesehen (offen); die Seite „M/G/k queue“ nennt nur die Form mit $c_s^2$ bei Poisson-Quelle.
+**Literatur.** Erlang C und Pollaczek-Chintschin: I. Adan und J. Resing, *Queueing Systems*, Fassung vom 26.03.2015, Gleichungen (5.1), (5.3), (7.14) und (7.15).
+Allen-Cunneen-Näherung mit $c_a^2$: W. Whitt, *Approximations for the GI/G/m queue*, Production and Operations Management 2(2), 1993, Gleichung (2.14). Sie setzt unabhängige, gleich verteilte Zwischenankunftszeiten voraus; der Pulk-Fahrplan erfüllt das nicht.
         """
     )
 

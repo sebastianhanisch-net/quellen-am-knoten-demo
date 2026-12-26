@@ -2,7 +2,7 @@
 
 Exakt (Poisson-Quelle): Erlang C für M/M/c; Pollaczek-Chintschin für M/G/1 (c = 1) mit beliebiger Bedienzeit.
 Näherung: Allen-Cunneen, Wq ≈ Wq(M/M/c) * (ca² + cs²) / 2, mit ca² der Varianzzahl der Zwischenankunftszeiten und cs² der der Bedienzeit.
-Die geprüfte Quelle (M/G/k queue, Wikipedia) belegt nur die Form für Poisson-Quellen; für Fahrpläne wird sie hier mechanisch mit ca² angewandt, um ihren Abstand zur Messung zu zeigen."""
+Die Form mit ca² ist Gleichung (2.14) bei Whitt, Approximations for the GI/G/m queue (1993), für unabhängige, gleich verteilte Zwischenankunftszeiten; auf die Fahrpläne wird sie hier mechanisch angewandt, um ihren Abstand zur Messung zu zeigen."""
 
 from math import factorial
 
